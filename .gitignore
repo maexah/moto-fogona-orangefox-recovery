@@ -1,0 +1,8 @@
+# Local build inputs (proprietary stock firmware / upstream OrangeFox zip)
+/inputs/
+# Build outputs
+/out/
+# Python
+__pycache__/
+*.pyc
+.venv/

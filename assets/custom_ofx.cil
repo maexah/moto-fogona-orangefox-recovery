@@ -1,0 +1,53 @@
+; OrangeFox recovery additions on top of stock 35-4-1 platform+vendor policy.
+; 1) Domains that are permissive in OrangeFox's own recovery sepolicy.
+(typepermissive ueventd)
+(typepermissive recovery)
+(typepermissive su)
+(typepermissive postinstall)
+(typepermissive adbd)
+(typepermissive logd)
+(typepermissive init)
+(typepermissive fastbootd)
+(typepermissive vendor_init)
+
+; 2) OrangeFox-only types referenced by its recovery file/service contexts.
+(type apex_test_prepostinstall_devpts)
+(typeattributeset fs_type (apex_test_prepostinstall_devpts))
+
+(type healthd_exec)
+(typeattributeset file_type (healthd_exec))
+(typeattributeset exec_type (healthd_exec))
+(typeattributeset system_file_type (healthd_exec))
+
+(type nonplat_service_contexts_file)
+(typeattributeset file_type (nonplat_service_contexts_file))
+(typeattributeset vendor_file_type (nonplat_service_contexts_file))
+
+(type su_userfaultfd)
+
+(typeattribute sysfs_block_type)
+(type sysfs_block)
+(typeattributeset fs_type (sysfs_block))
+(typeattributeset sysfs_type (sysfs_block))
+(typeattributeset sysfs_block_type (sysfs_block))
+
+(type virtmanager)
+(typeattributeset coredomain (virtmanager))
+(typeattributeset domain (virtmanager))
+
+(type virtmanager_exec)
+(typeattributeset file_type (virtmanager_exec))
+(typeattributeset exec_type (virtmanager_exec))
+(typeattributeset system_file_type (virtmanager_exec))
+
+(type vr_hwc)
+(typeattributeset binderservicedomain (vr_hwc))
+(typeattributeset hal_graphics_composer_server (vr_hwc))
+(typeattributeset coredomain (vr_hwc))
+(typeattributeset halserverdomain (vr_hwc))
+(typeattributeset domain (vr_hwc))
+
+(type vr_hwc_exec)
+(typeattributeset file_type (vr_hwc_exec))
+(typeattributeset exec_type (vr_hwc_exec))
+(typeattributeset system_file_type (vr_hwc_exec))
